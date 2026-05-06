@@ -1,4 +1,4 @@
-# Quantum Conformal Prediction
+# Adaptive Quantum Conformal Prediction
 
 This repository provides tooling for the submission titled **Adaptive Quantum Conformal Prediction for Quantum Machine Learning**. It contains two command-line applications:
 
