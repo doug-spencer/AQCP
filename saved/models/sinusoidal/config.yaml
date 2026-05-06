@@ -1,0 +1,21 @@
+data:
+  distribution: sinusoidal
+  type: function
+  x_range:
+  - -10
+  - 10
+  y_range:
+  - -1.5
+  - 1.5
+experiment_name: sinusoidal trainer
+model:
+  ae_type: LNL
+  layers: 5
+  type: supervised
+  wires: 5
+training:
+  batch_size: 1000
+  epochs: 400
+  learning_rate: 0.01
+  trainer: regression
+  training_samples: 1000

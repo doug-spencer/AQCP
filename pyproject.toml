@@ -1,0 +1,97 @@
+[project]
+name = "quantum-conformal-prediction"
+version = "0.1.0"
+description = "Quantum Conformal Prediction research project"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyyaml",
+    "scipy>=1.16.1",
+    "matplotlib>=3.10.6",
+    "scikit-learn>=1.7.2",
+    "types-pyyaml[dev]>=6.0.12.20250915",
+    "typer",
+    "torch>=2.8.0",
+    "seaborn",
+]
+
+[project.scripts]
+qconformal_cp = "qconformal_cp.cli:app"
+qconformal_train = "qconformal_train.cli:app"
+
+
+[project.optional-dependencies]
+train = [
+    "torchquantum>=0.1.8",
+    "qiskit>=0.39.0,<1.0.0",
+    "qiskit-aer>=0.14.2",
+    "qiskit-ibm-runtime>=0.20.0",
+]
+cp = [
+    "qiskit-aer>=0.17.0",
+    "qiskit-ibm-runtime>=0.37.0",
+    "pyyaml",
+    "qiskit",
+    "qiskit-aer>=0.14.2",
+    "qiskit-ibm-runtime>=0.20.0",
+]
+dev = [
+    "ipykernel",
+    "jupyter",
+    "black",
+    "ruff",
+    "pre-commit",
+    "isort",
+    "nbstripout",
+    "mypy"
+]
+
+[tool.uv]
+conflicts = [
+  [
+    { extra = "cp" },
+    { extra = "train" },
+  ],
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv.workspace]
+members = [
+    ".",
+]
+
+[tool.uv.sources]
+quantum-conformal-prediction = { workspace = true }
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.mypy]
+[[tool.mypy.overrides]]
+module = "torchquantum.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "torch.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "qiskit.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "scipy.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "pandas.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "qiskit_ibm_runtime.*"
+ignore_missing_imports = true

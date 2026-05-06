@@ -1,0 +1,20 @@
+data:
+  component_means:
+  - 0
+  component_stds:
+  - 1
+  distribution: combined_normals
+  y_range:
+  - -5
+  - 5
+model:
+  layers: 2
+  type: unsupervised
+  wires: 5
+name: standard_normal_trainer
+training:
+  batch_size: 33
+  epochs: 100
+  learning_rate: 0.01
+  trainer: implicit_probabilistic
+  training_samples: 99

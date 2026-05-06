@@ -1,0 +1,21 @@
+data:
+  distribution: heteroscedastic
+  type: function
+  x_range:
+  - 0.01
+  - 10
+  y_range:
+  - -1.3
+  - 1.8
+experiment_name: heteroscedastic trainer
+model:
+  ae_type: LNL
+  layers: 5
+  type: supervised
+  wires: 5
+training:
+  batch_size: 800
+  epochs: 400
+  learning_rate: 0.01
+  trainer: regression
+  training_samples: 800

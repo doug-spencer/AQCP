@@ -1,0 +1,154 @@
+Metadata-Version: 2.4
+Name: quantum-conformal-prediction
+Version: 0.1.0
+Summary: Quantum Conformal Prediction research project
+Requires-Python: <3.13,>=3.12
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: pyyaml
+Requires-Dist: scipy>=1.16.1
+Requires-Dist: matplotlib>=3.10.6
+Requires-Dist: scikit-learn>=1.7.2
+Requires-Dist: types-pyyaml[dev]>=6.0.12.20250915
+Requires-Dist: typer
+Requires-Dist: torch>=2.8.0
+Requires-Dist: seaborn
+Provides-Extra: train
+Requires-Dist: torchquantum>=0.1.8; extra == "train"
+Requires-Dist: qiskit<1.0.0,>=0.39.0; extra == "train"
+Requires-Dist: qiskit-aer>=0.14.2; extra == "train"
+Requires-Dist: qiskit-ibm-runtime>=0.20.0; extra == "train"
+Provides-Extra: cp
+Requires-Dist: qiskit-aer>=0.17.0; extra == "cp"
+Requires-Dist: qiskit-ibm-runtime>=0.37.0; extra == "cp"
+Requires-Dist: pyyaml; extra == "cp"
+Requires-Dist: qiskit; extra == "cp"
+Requires-Dist: qiskit-aer>=0.14.2; extra == "cp"
+Requires-Dist: qiskit-ibm-runtime>=0.20.0; extra == "cp"
+Provides-Extra: dev
+Requires-Dist: ipykernel; extra == "dev"
+Requires-Dist: jupyter; extra == "dev"
+Requires-Dist: black; extra == "dev"
+Requires-Dist: ruff; extra == "dev"
+Requires-Dist: pre-commit; extra == "dev"
+Requires-Dist: isort; extra == "dev"
+Requires-Dist: nbstripout; extra == "dev"
+Requires-Dist: mypy; extra == "dev"
+Dynamic: license-file
+
+# Quantum Conformal Prediction
+
+This repository provides tooling for the submission titled **Adaptive Quantum Conformal Prediction for Quantum Machine Learning**. It contains two command-line applications:
+
+- `qconformal_cp` — perform conformal prediction experiments, generate results, produce figures, and create quantum backend jobs.
+- `qconformal_train` — train quantum machine learning models using the TorchQuantum backend.
+
+These applications have **separate dependency sets** and therefore run in **separate virtual environments**. The package manager **uv** is used to create and manage these environments automatically.
+
+---
+
+## Installation (Linux)
+
+Install `uv` if not already available:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Verify installation:
+
+```bash
+uv --version
+```
+
+---
+
+## Environment Setup
+
+This project uses two isolated environments:
+
+| CLI tool           | Purpose                                 | Environment directory |
+|--------------------|-----------------------------------------|----------------------|
+| `qconformal_train` | Training quantum models                 | `.venv-train`        |
+| `qconformal_cp`    | Results, figures, and job generation    | `.venv-cp`           |
+
+Create environments:
+
+```bash
+uv venv .venv-cp --python 3.12
+uv pip install --python .venv-cp/bin/python ".[cp]"
+```
+
+```bash
+uv venv .venv-train --python 3.12
+uv pip install --python .venv-cp/bin/python ".[train]"
+```
+
+Add alias's (optional but simplifies usage commands):
+
+```bash
+alias qcp='UV_PROJECT_ENVIRONMENT=.venv-cp uv run qconformal_cp'
+alias qtrain='UV_PROJECT_ENVIRONMENT=.venv-train uv run qconformal_train'
+```
+
+You only need to run these commands once, unless dependencies change.
+
+---
+
+## Usage
+
+### Training CLI
+
+Show help:
+
+```bash
+qtrain --help
+```
+
+Train a model example:
+
+```bash
+qtrain --config-name combined_normals.yml --out example --seed 55
+```
+
+saves the model and conig to saved/models/--out
+
+### Conformal Prediction CLI
+
+Show help:
+
+```bash
+qcp --help
+qcp data --help
+```
+
+Generate data example:
+
+```bash
+qcp data --hardware aer --model-name sinusoidal --n-jobs 1 --shots 10 --tag example
+```
+
+Takes --n-jobs (x,y) samples the distribution used to train --model-name then runs --shots of --model-name on using each x sampled. Saves the results to saved/jobs/--hardware/ appending --tag to the file name
+
+> [!NOTE]
+> ibmq data generation will require population of the service ibmq_sevice file.
+> Additionally IBMQ recently changed their API so current code may need changes for further ibmq data generation
+
+Generate results example:
+
+```bash
+qcp results --config-name coverage_against_time.yml --results-folder example --method-name coverage_against_time
+```
+
+runs generate_results.--method-name with parameters determined by --config-name. Saves the results to saved/results/--results-name.
+
+
+Generate figures example:
+
+```bash
+qcp figures --results-folder example --method-name coverage_against_time```
+```
+
+runs generate_results.--method-name with parameters determined by configs/plotting.yml and saves figure to saved/results/--results/folder

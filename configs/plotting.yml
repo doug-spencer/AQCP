@@ -1,0 +1,56 @@
+sub_figure_number: 0
+colours:
+  mnn: "#68C74B"
+  knn: "#E67100"
+  1nn: "#23B9E6"
+  hdm: "#A949C7"
+  kde: "#4C558F"
+  dis: "#E13541"
+  mod: "#2847d7"
+  bbi: "#666979"
+  g00: "#C61937"
+  g05: "#X39520"
+  g10: "#09D227"
+coverage_against_time:
+  - figure_0:
+    save_name: "knn_ibmq"
+    window_size: 500
+    algorithm_names:
+      - "knn ibmq 0 coverage data"
+      - "knn ibmq 03 coverage data"
+  - figure_1:
+    save_name: "kde_ibmq"
+    window_size: 500
+    algorithm_names:
+      - "kde ibmq 0 coverage data"
+      - "kde ibmq 03 coverage data"
+  - figure_2:
+    save_name: "dis_ibmq"
+    window_size: 500
+    algorithm_names:
+      - "dis ibmq 0 coverage data"
+      - "dis ibmq 03 coverage data"
+  - figure_3:
+    save_name: "dis_aer"
+    window_size: 500
+    algorithm_names:
+      - "dis aer 0 coverage data"
+      - "dis aer 03 coverage data"
+  - figure_4:
+    save_name: "hdm_ibmq"
+    window_size: 500
+    algorithm_names:
+      - "hdm ibmq 0 coverage data"
+      - "hdm ibmq 03 coverage data"
+set_size_against_M:
+  - figure_0:
+    loc: "center left"
+    bbox: [0.12,0.5]
+    save_name: "set_size_gamma_03"
+    algorithm_names:
+      - "knn 03 "
+      - "1nn 03 "
+      - "mnn 03 "
+      - "kde 03 "
+      - "dis 03 "
+      - "hdm 03 "

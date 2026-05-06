@@ -1,0 +1,85 @@
+common_properties:
+  grid_size: 2 # not relevant to these results but required method param
+  alpha: 0.1
+  model_name: sinusoidal
+  number_of_jobs: 10
+  update_cal_data: True
+  calibration_data_size: 100
+  M: 100
+algorithm_profiles:
+  - name: hdm ibmq 03
+    score_function: hdm
+    gamma: 0.03
+    hardware: ibmq
+  - name: kde ibmq 03
+    score_function: kde
+    gamma: 0.03
+    hardware: ibmq
+  - name: knn ibmq 03
+    score_function: knn
+    gamma: 0.03
+    hardware: ibmq
+  - name: dis ibmq 03
+    score_function: dis
+    gamma: 0.03
+    hardware: ibmq
+  - name: hdm ibmq 01
+    score_function: hdm
+    gamma: 0.01
+    hardware: ibmq
+  - name: kde ibmq 01
+    score_function: kde
+    gamma: 0.01
+    hardware: ibmq
+  - name: knn ibmq 01
+    score_function: knn
+    gamma: 0.01
+    hardware: ibmq
+  - name: dis ibmq 01
+    score_function: dis
+    gamma: 0.01
+    hardware: ibmq
+  - name: hdm ibmq 0
+    score_function: hdm
+    gamma: 0.0
+    hardware: ibmq
+  - name: kde ibmq 0
+    score_function: kde
+    gamma: 0.0
+    hardware: ibmq
+  - name: knn ibmq 0
+    score_function: knn
+    gamma: 0.0
+    hardware: ibmq
+  - name: dis ibmq 0
+    score_function: dis
+    gamma: 0.0
+    hardware: ibmq
+  - name: hdm aer 03
+    score_function: hdm
+    gamma: 0.03
+    hardware: aer
+  - name: kde aer 03
+    score_function: kde
+    gamma: 0.03
+    hardware: aer
+  - name: knn aer 03
+    score_function: knn
+    gamma: 0.03
+    hardware: aer
+  - name: hdm aer 0
+    score_function: hdm
+    gamma: 0.0
+    hardware: aer
+  - name: kde aer 0
+    score_function: kde
+    gamma: 0.0
+    hardware: aer
+  - name: knn aer 0
+    score_function: knn
+    gamma: 0.0
+    hardware: aer
+  - name: dis aer 0
+    score_function: dis
+    gamma: 0.0
+    hardware: aer

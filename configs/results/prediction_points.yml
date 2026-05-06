@@ -1,0 +1,11 @@
+alg:
+  calibration_data_size: 500
+  grid_size: 100
+  M: 100
+  alpha: 0.1
+  model_name: sinusoidal
+  score_function: knn
+  gamma: 0.03
+  number_of_jobs: 10
+  hardware: ibmq
+job_number: 5

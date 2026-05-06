@@ -1,0 +1,3 @@
+[console_scripts]
+qconformal_cp = qconformal_cp.cli:app
+qconformal_train = qconformal_train.cli:app

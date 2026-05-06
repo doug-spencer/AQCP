@@ -1,0 +1,22 @@
+name: combined_normals_trainer
+data:
+  component_means:
+  - -0.75
+  - 0.75
+  component_stds:
+  - 0.1
+  - 0.1
+  distribution: combined_normals
+  y_range:
+  - -1.5
+  - 1.5
+model:
+  layers: 2
+  type: unsupervised
+  wires: 5
+training:
+  batch_size: 33
+  epochs: 150
+  learning_rate: 0.01
+  trainer: implicit_probabilistic
+  training_samples: 99
